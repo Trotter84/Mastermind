@@ -1,6 +1,10 @@
+import java.util.ArrayList;
+
+
 public class Board {
 
     private final String[] blankRow = new String[4];
+    private ArrayList<String> fullBoard = new ArrayList<>();
 
     public Board() {
         setBlankRow(blankRow);
@@ -16,6 +20,19 @@ public class Board {
         return blankRow;
     }
 
+    public String getFullBoard() {
+        String board = "";
+        for (String i : fullBoard) {
+            board += i;
+        }
+        return board;
+    }
+
+    public void addRow(String guessRow, String keyRow) {
+        fullBoard.removeFirst();
+        fullBoard.addLast(guessRow + "\t" + keyRow + "\n");
+    }
+
     public String buildBoard(int rowCount) {
         String row = "";
         String board = "";
@@ -24,7 +41,8 @@ public class Board {
             row += cell;
         }
         for (int i = 0; i < rowCount; i++) {
-            board += "|" + row + "|" + "\n";
+            fullBoard.add("|" + row + "|" + "\n");
+            board += fullBoard.get(i);
         }
         return board;
     }
@@ -35,40 +53,3 @@ public class Board {
     }
 }
 
-//public class Board {
-//
-//    private final int rows = 8, columns = 6;
-//    private final String[][] blankBoard = new String[rows][columns];
-//
-//    public Board() {
-//        setBlankBoard(blankBoard);
-//    }
-//
-//    private void setBlankBoard(String[][] blankBoard) {
-//        for (int r = 0; r < blankBoard.length; r++) {
-//            for (int c = 0; c < blankBoard[0].length; c++) {
-//                blankBoard[r][c] = ColorList.BLACK_BG + " " + "○" + " " + ColorList.RESET;
-//            }
-//        }
-//    }
-//
-//    public String[][] getBlankBoard() {
-//        return blankBoard;
-//    }
-//
-//    public void printBlankBoard() {
-//        for (String[] cells : getBlankBoard()) {
-//            for (String cell : cells) {
-//                System.out.print(cell);
-//            }
-//            System.out.println();
-//        }
-//    }
-//
-//    @Override
-//    public String toString() {
-//        printBlankBoard();
-//
-//        return "";
-//    }
-//}

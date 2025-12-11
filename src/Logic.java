@@ -7,12 +7,17 @@ public class Logic {
     private Peg peg = new Peg();
     private int[] secretCode = new int[4];
 
-    private boolean[] usedGuess = new boolean[4];
-    private boolean[] usedSecret = new boolean[4];
-    private int posColMatch = 0, colMatch = 0;
-    private String[] keyCode = new String[]{peg.getKeyPegs(2), peg.getKeyPegs(2), peg.getKeyPegs(2), peg.getKeyPegs(2)};
-
+    private static boolean[] usedGuess = new boolean[4];
+    private static boolean[] usedSecret = new boolean[4];
+    private static int posColMatch = 0, colMatch = 0;
+    private static String[] keyCode = new String[4];
+    private static boolean isCodeBroken = false;
     private static boolean isColorBlind = false;
+
+    public Logic() {
+        setSecretCode();
+        setKeyCode(keyCode);
+    }
 
     public void setSecretCode() {
         Random rand = new Random();
@@ -29,8 +34,22 @@ public class Logic {
         return value;
     }
 
-    public String[] getKeyCode() {
-        return keyCode;
+    private void setKeyCode(String[] keyCode) {
+        for (int i = 0; i < keyCode.length; i++) {
+            keyCode[i] = peg.getKeyPegs(2);
+        }
+    }
+
+    public String getKeyCode() {
+        String keyCodeString = "";
+        for (String k : keyCode) {
+            keyCodeString += k;
+        }
+        return "|" + keyCodeString + "|";
+    }
+
+    public boolean getIsCodeBroken() {
+        return isCodeBroken;
     }
 
     public void setColorBlind(boolean isColorBlind) {
@@ -49,44 +68,14 @@ public class Logic {
         return isColorBlind;
     }
 
-    public void compareGuessToSecret(int[] secretCode, int[] playerGuess) {
-//        TODO: Create targetVal from each index value and compare to that
+    public String compareGuessToSecret(int[] playerGuess) {
+        setKeyCode(keyCode);
+        posColMatch = 0;
+        colMatch = 0;
         checkPosAndColorMatch(playerGuess);
         checkColorMatch(playerGuess);
-        String keyCodeString = "";
-        for (String k : keyCode) {
-            keyCodeString += k;
-        }
-        System.out.println("KeyCode: " + keyCodeString);
-        System.out.println("___________________________________________________________________");
-//        String guess = "";
-//        int currentIndex;
-//        String secret = "";
-//        int targetVal;
-//        for (int s : secretCode) {
-//            secret += s;
-//        }
-//        for (int g : playerGuess) {
-//            guess += g;
-//        }
-//        for (int p : playerGuess) {
-//            currentIndex = p;
-////            hasItem(currentIndex);
-//            System.out.println();
-//            for (int s : secretCode) {
-//                targetVal = s;
-//                System.out.println("========================================================");
-//                System.out.println("playerGuess: " + playerGuess + "\nsecretCode: " + secretCode);
-//                if (currentIndex == targetVal) {
-//                    System.out.println("They match!\n" + "p: " + p + "\ts: " + s);
-//                }
-//                System.out.println("They don't match\n" + "p: " + p + "\ts: " + s);
-//                System.out.println(playerGuess[i]);
-//                System.out.println(secretCode[i]);
-//            }
-//        }
-//        System.out.println("Player guess: " + guess);
-//        System.out.println("Secret code: " + secret);
+        return getKeyCode();
+
     }
 
     public void checkPosAndColorMatch(int[] playerGuess) {
@@ -96,6 +85,9 @@ public class Logic {
                 posColMatch++;
                 usedGuess[i] = true;
                 usedSecret[i] = true;
+                if (posColMatch == 4) {
+                    isCodeBroken = true;
+                }
             }
         }
     }
@@ -111,19 +103,18 @@ public class Logic {
                     keyCode[posColMatch + colMatch] = peg.getKeyPegs(1);
                     colMatch++;
                     usedSecret[x] = true;
-//                    TODO: Come back here
                     break;
                 }
             }
         }
     }
 
-//    public boolean hasItem(int currentIndex) {
-//        for (int i = 0; i <secretCode.length; i++) {
-//            if (secretCode[i] == currentIndex) {
-//                if (i == )
-//                return true;
-//            }
+//    public boolean checkIfCodeBroke(int[] playerGuess) {
+//        for (String i : keyCode) {
+//            if (playerGuess)
+//                if (i.equals(peg.getCodePeg(0))) {
+//                    return true;
+//                }
 //        }
 //        return false;
 //    }

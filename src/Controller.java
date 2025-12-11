@@ -1,29 +1,53 @@
 public class Controller {
 
     private static Logic logic = new Logic();
-    private static Board board = new Board();
-    private static Peg peg = new Peg();
-    private static Player player = new Player();
+    public static Board board = new Board();
+    public static Peg peg = new Peg();
+    public static Player player = new Player();
 
     public static void run() {
+        System.out.println("""
+                                   
+                                   
+                                    ██████   ██████                    █████                                        ███                 █████
+                                   ░░██████ ██████                    ░░███                                        ░░░                 ░░███\s
+                                    ░███░█████░███   ██████    █████  ███████    ██████  ████████  █████████████   ████  ████████    ███████\s
+                                    ░███░░███ ░███  ░░░░░███  ███░░  ░░░███░    ███░░███░░███░░███░░███░░███░░███ ░░███ ░░███░░███  ███░░███\s
+                                    ░███ ░░░  ░███   ███████ ░░█████   ░███    ░███████  ░███ ░░░  ░███ ░███ ░███  ░███  ░███ ░███ ░███ ░███\s
+                                    ░███      ░███  ███░░███  ░░░░███  ░███ ███░███░░░   ░███      ░███ ░███ ░███  ░███  ░███ ░███ ░███ ░███\s
+                                    █████     █████░░████████ ██████   ░░█████ ░░██████  █████     █████░███ █████ █████ ████ █████░░████████
+                                   ░░░░░     ░░░░░  ░░░░░░░░ ░░░░░░     ░░░░░   ░░░░░░  ░░░░░     ░░░░░ ░░░ ░░░░░ ░░░░░ ░░░░ ░░░░░  ░░░░░░░░\s
+                                   
+                                   
+                                   """);
         startGame();
     }
 
     public static void startGame() {
-        setColorBlindMode();
 
-        logic.setSecretCode();
+        setColorBlindMode();
         System.out.println(logic);
+
+        System.out.println(board.buildBoard(logic.getNumOfRounds()));
         startRound();
     }
 
     public static void startRound() {
+        boolean isWinner = false;
         for (int i = 0; i < logic.getNumOfRounds(); i++) {
-            Player.promptForGuess("Choose a peg..", peg);
-            System.out.println(player);
-            logic.compareGuessToSecret(logic.getSecretCode(), player.getGuess());
-        }
 
+            Player.promptForGuess("Choose a peg..", peg);
+            System.out.println();
+
+            board.addRow(String.valueOf(player), logic.compareGuessToSecret(player.getGuess()));
+            System.out.print(board.getFullBoard());
+            System.out.println("\n\n");
+            if (logic.getIsCodeBroken()) {
+                i = logic.getNumOfRounds();
+                isWinner = true;
+            }
+        }
+        endingResults(isWinner);
     }
 
     public static void setColorBlindMode() {
@@ -52,14 +76,42 @@ public class Controller {
 
     public static void devTesting() {
         String choice = player.promptForInput("Testing mode: 1. Random guess. 2. Choose guess.");
+        System.out.println(logic);
         switch (choice) {
             case "1":
                 player.setGuess();
                 player.getGuess();
                 break;
             case "2":
-                Player.promptForGuess("Choose a peg..", peg);
                 break;
         }
+    }
+
+    private static void endingResults(boolean isWinner) {
+        if (isWinner) {
+            System.out.println("""
+                                       ░██       ░██ ░██                                          ░██\s
+                                       ░██       ░██                                              ░██\s
+                                       ░██  ░██  ░██ ░██░████████  ░████████   ░███████  ░██░████ ░██\s
+                                       ░██ ░████ ░██ ░██░██    ░██ ░██    ░██ ░██    ░██ ░███     ░██\s
+                                       ░██░██ ░██░██ ░██░██    ░██ ░██    ░██ ░█████████ ░██      ░██\s
+                                       ░████   ░████ ░██░██    ░██ ░██    ░██ ░██        ░██         \s
+                                       ░███     ░███ ░██░██    ░██ ░██    ░██  ░███████  ░██      ░██\s
+                                       
+                                       
+                                       """);
+        } else {
+            System.out.println("""
+                                       ░▒▓█▓▒░      ░▒▓██████▓▒░ ░▒▓███████▓▒░▒▓███████▓▒░▒▓████████▓▒░▒▓███████▓▒░ \s
+                                       ░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░     ░▒▓█▓▒░      ░▒▓█▓▒░      ░▒▓█▓▒░░▒▓█▓▒░\s
+                                       ░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░▒▓█▓▒░     ░▒▓█▓▒░      ░▒▓█▓▒░      ░▒▓█▓▒░░▒▓█▓▒░\s
+                                       ░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░░▒▓██████▓▒░░▒▓██████▓▒░░▒▓██████▓▒░ ░▒▓███████▓▒░ \s
+                                       ░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░      ░▒▓█▓▒░     ░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░░▒▓█▓▒░\s
+                                       ░▒▓█▓▒░     ░▒▓█▓▒░░▒▓█▓▒░      ░▒▓█▓▒░     ░▒▓█▓▒░▒▓█▓▒░      ░▒▓█▓▒░░▒▓█▓▒░\s
+                                       ░▒▓████████▓▒░▒▓██████▓▒░░▒▓███████▓▒░▒▓███████▓▒░░▒▓████████▓▒░▒▓█▓▒░░▒▓█▓▒░\s
+                                       
+                                       """);
+        }
+
     }
 }

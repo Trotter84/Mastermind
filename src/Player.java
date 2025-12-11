@@ -100,6 +100,6 @@ public class Player {
         for (int i : getGuess()) {
             guessNum += "\u001B[40m" + " " + i + " " + "\u001B[0m";
         }
-        return "Your guess: " + (logic.getColorBlind() ? guessNum : guessInColor());
+        return "|" + (logic.getColorBlind() ? guessNum : guessInColor()) + "|" + "\t";
     }
 }
