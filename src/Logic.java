@@ -109,16 +109,6 @@ public class Logic {
         }
     }
 
-//    public boolean checkIfCodeBroke(int[] playerGuess) {
-//        for (String i : keyCode) {
-//            if (playerGuess)
-//                if (i.equals(peg.getCodePeg(0))) {
-//                    return true;
-//                }
-//        }
-//        return false;
-//    }
-
     public void showLegend() {
         System.out.println(peg.getKeyPegs(0) + ": Indicates a Code Peg of the right color and in the right position.");
         System.out.println(peg.getKeyPegs(1) + ": Indicates a Code Peg of the right color but in the wrong position.");
@@ -132,7 +122,7 @@ public class Logic {
             secretNum += "\u001B[40m" + " " + i + " " + "\u001B[0m";
         }
 
-        return "Game has " + getNumOfRounds() + " rounds.\n" + "Secret Code: " + (isColorBlind ? secretNum : secretInColor());
+        return "Secret Code: " + (isColorBlind ? secretNum : secretInColor());
     }
 
 }

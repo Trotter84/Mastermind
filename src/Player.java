@@ -9,18 +9,17 @@ public class Player {
     private Logic logic = new Logic();
 
     public Player() {
-        setGuess(guess);
+        setRandomGuess(guess);
     }
 
-    //    TODO: Delete later
-    public void setGuess() {
+    public void setRandomGuess() {
         Random rand = new Random();
         for (int i = 0; i < guess.length; i++) {
             guess[i] = rand.nextInt(6);
         }
     }
 
-    private void setGuess(int[] guess) {
+    private void setRandomGuess(int[] guess) {
         this.guess = guess;
     }
 

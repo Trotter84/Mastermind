@@ -20,13 +20,13 @@ public class Controller {
                                    
                                    
                                    """);
+        System.out.println("type 'help' or 'h' anytime for key peg hints..");
         startGame();
     }
 
     public static void startGame() {
 
         setColorBlindMode();
-        System.out.println(logic);
 
         System.out.println(board.buildBoard(logic.getNumOfRounds()));
         startRound();
@@ -75,15 +75,18 @@ public class Controller {
     }
 
     public static void devTesting() {
-        String choice = player.promptForInput("Testing mode: 1. Random guess. 2. Choose guess.");
-        System.out.println(logic);
+        String choice = player.promptForInput("Testing mode: 1. Random guess. 2. Choose guess. 3. Show Secret Code.");
         switch (choice) {
             case "1":
-                player.setGuess();
+                player.setRandomGuess();
                 player.getGuess();
                 break;
             case "2":
                 break;
+            case "3":
+                System.out.println(logic);
+                break;
+
         }
     }
 
