@@ -35,7 +35,10 @@ public class Peg {
      * @return The selected index from the CodePeg array as a String
      */
     public String getCodePeg(int index) {
-        return codePegs[index];
+        if (index >= 0 && index <= codePegs.length) {
+            return codePegs[index];
+        }
+        return null;
     }
 
     /**
@@ -58,7 +61,10 @@ public class Peg {
      * @return The selected index from the KeyPeg array as a String
      */
     public String getKeyPegs(int index) {
-        return keyPegs[index];
+        if (index >= 0 && index <= keyPegs.length) {
+            return keyPegs[index];
+        }
+        return null;
     }
 
     @Override

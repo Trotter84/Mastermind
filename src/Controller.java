@@ -10,28 +10,56 @@ public class Controller {
     }
 
     public static void startGame() {
-//        String choice = Player.promptForInput("Choose a mode: 1. Player v CPU 2. Player v Player:");
-//        switch (choice) {
-//            case 1:
-//                logic.setSecretCode(isCPU);
-//                break;
-//            case 2:
-//                logic.setSecretCode(!isCPU);
-//                player.promptForGuess("Enter your secret code...\nKEEP IT SECRET AND DON'T FORGET!", peg);
-//                break;
-//            default:
-        
-        logic.setSecretCode();
+        setColorBlindMode();
 
+        logic.setSecretCode();
         System.out.println(logic);
-        System.out.println();
-        Player.promptForGuess("Enter your guess...", peg);
-        System.out.println(player);
         startRound();
     }
 
     public static void startRound() {
-        logic.compareGuessToSecret(logic.getSecretCode(), player.getGuess());
+        for (int i = 0; i < logic.getNumOfRounds(); i++) {
+            Player.promptForGuess("Choose a peg..", peg);
+            System.out.println(player);
+            logic.compareGuessToSecret(logic.getSecretCode(), player.getGuess());
+        }
+
     }
 
+    public static void setColorBlindMode() {
+        boolean isInvalid = true;
+
+        do {
+            String choice = player.promptForInput("Activate Color Blind Mode? y/n");
+            switch (choice.toLowerCase()) {
+                case "y", "yes":
+                    logic.setColorBlind(true);
+                    isInvalid = false;
+                    break;
+                case "n", "no":
+                    logic.setColorBlind(false);
+                    isInvalid = false;
+                    break;
+                case "dev":
+                    devTesting();
+                    isInvalid = false;
+                    break;
+                default:
+                    System.out.println("Please input a valid response.");
+            }
+        } while (isInvalid);
+    }
+
+    public static void devTesting() {
+        String choice = player.promptForInput("Testing mode: 1. Random guess. 2. Choose guess.");
+        switch (choice) {
+            case "1":
+                player.setGuess();
+                player.getGuess();
+                break;
+            case "2":
+                Player.promptForGuess("Choose a peg..", peg);
+                break;
+        }
+    }
 }

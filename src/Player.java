@@ -1,3 +1,4 @@
+import java.util.Random;
 import java.util.Scanner;
 
 
@@ -5,12 +6,21 @@ public class Player {
 
     private static int[] guess = new int[4];
     private Peg peg = new Peg();
+    private Logic logic = new Logic();
 
     public Player() {
         setGuess(guess);
     }
 
-    public void setGuess(int[] guess) {
+    //    TODO: Delete later
+    public void setGuess() {
+        Random rand = new Random();
+        for (int i = 0; i < guess.length; i++) {
+            guess[i] = rand.nextInt(6);
+        }
+    }
+
+    private void setGuess(int[] guess) {
         this.guess = guess;
     }
 
@@ -19,11 +29,11 @@ public class Player {
     }
 
     public String guessInColor() {
-        String guessValue = "";
+        String value = "";
         for (int i : getGuess()) {
-            guessValue += peg.getCodePeg(i - 1);
+            value += peg.getCodePeg(i - 1);
         }
-        return guessValue;
+        return value;
     }
 
     public static int[] promptForGuess(String prompt, Peg pegs) {
@@ -33,19 +43,19 @@ public class Player {
         boolean isInvalid = true;
 
         do {
+            System.out.println(pegs);
+            System.out.println("|" + ColorList.BLACK_BG + " 1  2  3  4  5  6 " + ColorList.RESET + "|");
             while (isGuessIncomplete) {
-                System.out.println(pegs);
-                System.out.println("|" + ColorList.BLACK_BG + " 1  2  3  4  5  6 " + ColorList.RESET + "|");
                 String input = promptForInput(prompt);
                 try {
                     num = Integer.parseInt(input);
-                    isInvalid = num < 0 || num > 6;
+                    isInvalid = num <= 0 || num > 6;
                 } catch (NumberFormatException nfe) {
                     System.out.println("Your input was not a valid whole number. Please, try again.");
                     continue;
                 }
                 if (isInvalid) {
-                    System.out.println("Your input must be a number between 0 and 6 inclusive. Please, try again.");
+                    System.out.println("Your input must be a number between 1 and 6 inclusive. Please, try again.");
                 } else {
                     guess[index] = num;
                     index++;
@@ -86,11 +96,10 @@ public class Player {
 
     @Override
     public String toString() {
-        String num = "";
+        String guessNum = "";
         for (int i : getGuess()) {
-            num += i;
+            guessNum += "\u001B[40m" + " " + i + " " + "\u001B[0m";
         }
-        return "Your guess: " + num + "\n" + guessInColor();
-//        return "Your guess: " + guessInColor();
+        return "Your guess: " + (logic.getColorBlind() ? guessNum : guessInColor());
     }
 }
