@@ -1,6 +1,6 @@
 public class Board {
 
-    private final String[] blankRow = new String[6];
+    private final String[] blankRow = new String[4];
 
     public Board() {
         setBlankRow(blankRow);
@@ -24,7 +24,7 @@ public class Board {
             row += cell;
         }
         for (int i = 0; i < rowCount; i++) {
-            board += row + "\n";
+            board += "|" + row + "|" + "\n";
         }
         return board;
     }

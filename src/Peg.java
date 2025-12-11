@@ -1,30 +1,68 @@
 public class Peg {
 
-    //    private final Color color;
-    private final int[] codePegs = new int[6];
+    private final String[] codePegs = new String[]{
+            CodePeg.RED.getColor(),
+            CodePeg.BLUE.getColor(),
+            CodePeg.GREEN.getColor(),
+            CodePeg.PURPLE.getColor(),
+            CodePeg.CYAN.getColor(),
+            CodePeg.YELLOW.getColor()
+    };
+    private final String[] keyPegs = new String[]{
+            KeyPeg.RED.getColor(), KeyPeg.WHITE.getColor(), KeyPeg.BLANK.getColor()
+    };
 
-    public Peg() {
-        setCodePegs(codePegs);
-    }
+    // TODO: Overload
 
-    public void setCodePegs(int[] codePegs) {
-        for (int i = 0; i < codePegs.length; i++) {
-            codePegs[i] = i + 1;
-        }
-
-    }
-
+    /**
+     * Use this method to retrieve items from CodePeg array.
+     *
+     * @return The CodePeg array as a String
+     */
     public String getCodePegs() {
         String pegs = "";
-//        foreach loop
-        for (int color : codePegs) {
-            pegs += " " + color + " ";
+//    TODO: foreach loop
+        for (String color : codePegs) {
+            pegs += color;
         }
         return pegs;
     }
 
+    /**
+     * Use this method to retrieve a single item from CodePeg array.
+     *
+     * @param index - Determines which element in array to return
+     * @return The selected index from the CodePeg array as a String
+     */
+    public String getCodePeg(int index) {
+        return codePegs[index];
+    }
+
+    /**
+     * Use this method to retrieve items from KeyPeg array.
+     *
+     * @return The KeyPeg array as a String
+     */
+    public String getKeyPegs() {
+        String pegs = "";
+        for (String color : keyPegs) {
+            pegs += color;
+        }
+        return pegs;
+    }
+
+    /**
+     * Use this method to retrieve a single item from KeyPeg array.
+     *
+     * @param index - Determines which element in array to return
+     * @return The selected index from the KeyPeg array as a String
+     */
+    public String getKeyPegs(int index) {
+        return keyPegs[index];
+    }
+
     @Override
     public String toString() {
-        return ColorList.BLACK_BG + getCodePegs() + ColorList.RESET;
+        return "|" + getCodePegs() + "|";
     }
 }
